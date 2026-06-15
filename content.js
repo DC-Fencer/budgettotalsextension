@@ -132,7 +132,21 @@
     }
   }
 
+  function isYearView() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("timeframe") === "monthly";
+  }
+
+  function removeTotals() {
+    document.querySelectorAll("[data-btx-total]").forEach((el) => el.remove());
+  }
+
   function processAll() {
+    if (!isYearView()) {
+      removeTotals();
+      return;
+    }
+
     document.querySelectorAll(HEADER_ROOT_SELECTOR).forEach(processHeaderRow);
     document.querySelectorAll(GRID_ROW_SELECTOR).forEach(processDataRow);
   }
