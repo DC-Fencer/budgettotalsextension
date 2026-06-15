@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Monarch Budget Totals",
+  "version": "1.0.0",
+  "description": "Adds a Totals column to the yearly budget view on Monarch Money.",
+  "content_scripts": [
+    {
+      "matches": ["https://app.monarchmoney.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
