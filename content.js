@@ -67,7 +67,7 @@
 
     const cellRoot = sourceCellRoot.cloneNode(false);
 
-    const sourcePill = sourceCellRoot.querySelector(`:scope > ${AMOUNT_PILL_SELECTOR}`);
+    const sourcePill = sourceCellRoot.querySelector(AMOUNT_PILL_SELECTOR);
     if (sourcePill) {
       const pill = sourcePill.cloneNode(false);
       pill.appendChild(valueSpan);
